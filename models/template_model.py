@@ -8,15 +8,7 @@ from . import networks
 class TemplateModel(BaseModel):
     @staticmethod
     def modify_commandline_options(parser, is_train=True):
-        """Add new model-specific options and rewrite default values for existing options.
-
-        Parameters:
-            parser -- the option parser
-            is_train -- if it is training phase or test phase. You can use this flag to add training-specific or test-specific options.
-
-        Returns:
-            the modified parser.
-        """
+       
         parser.set_defaults(dataset_mode="aligned")  # You can rewrite default values for this model. For example, this model usually uses aligned dataset as its dataset.
         if is_train:
             parser.add_argument("--lambda_regression", type=float, default=1.0, help="weight for the regression loss")  # You can define new arguments for this model.
@@ -24,15 +16,7 @@ class TemplateModel(BaseModel):
         return parser
 
     def __init__(self, opt):
-        """Initialize this model class.
-
-        Parameters:
-            opt -- training/test options
-
-        A few things can be done here.
-        - (required) call the initialization function of BaseModel
-        - define loss function, visualization images, model names, and optimizers
-        """
+        
         BaseModel.__init__(self, opt)  # call the initialization method of BaseModel
         # specify the training losses you want to print out. The program will call base_model.get_current_losses to plot the losses to the console and save them to the disk.
         self.loss_names = ["G"]
@@ -55,11 +39,7 @@ class TemplateModel(BaseModel):
         # Our program will automatically call <model.setup> to define schedulers, load networks, and print networks
 
     def set_input(self, input):
-        """Unpack input data from the dataloader and perform necessary pre-processing steps.
-
-        Parameters:
-            input: a dictionary that contains the data itself and its metadata information.
-        """
+        
         AtoB = self.opt.direction == "AtoB"  # use <direction> to swap data_A and data_B
         self.data_A = input["A" if AtoB else "B"].to(self.device)  # get image data A
         self.data_B = input["B" if AtoB else "A"].to(self.device)  # get image data B
